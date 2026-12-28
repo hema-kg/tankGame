@@ -1,82 +1,83 @@
-# 🚀 Tank Classic Game (Web Version)
+# Tank Frontier
 
-A modern browser-based remake of the classic "Tank" game featuring:
-- 🎮 Real-time player controls and enemy AI
-- 🧠 Scoring system with leaderboard
-- 🎨 Skins and upgrades
+Tank Frontier is a fast-paced browser tank combat game built with React and Vite.
+Destroy enemy tanks, survive escalating waves, and choose a difficulty level that
+fits your skill.
 
-Built with:
-- **Frontend:** React (Vite-based CBMS)
-- **Backend:** Node.js + Express
-- **Database:** MongoDB via Mongoose
+## Features
 
----
+- Three difficulty levels: Easy, Normal, and Hard
+- Increasing enemy count and armored enemies across waves
+- Enemy movement and firing AI
+- Score, wave, enemy count, and armor HUD
+- Procedural combat sound effects with a sound toggle
+- Keyboard and touch controls
+- Responsive layout for desktop and mobile
+- Pause and game-over screens
 
-## 📁 Project Structure
+## Controls
 
-```
-/tank-classic-game/
-├── client/       # React frontend
-├── server/       # Node.js backend
-├── .env
-├── package.json
-├── README.md
-```
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Move | `W`, `A`, `S`, `D` or arrow keys | Direction pad |
+| Fire | `Space` | `FIRE` button |
+| Pause / resume | `Esc` | - |
 
----
+## Difficulty Levels
 
-## ⚙️ Setup
+| Level | Starting enemies | Lives | Combat |
+| --- | ---: | ---: | --- |
+| Easy | 2 | 5 | Slower enemies, weaker shots, and rare armored units |
+| Normal | 4 | 3 | Balanced enemy movement, firing, and armor |
+| Hard | 6 | 2 | Faster enemies, rapid firing, stronger shots, and frequent armored units |
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/your-username/tank-classic-game.git
-cd tank-classic-game
-```
+Enemy count increases with each wave. Hard mode can reach up to 12 enemies in a
+wave, while Easy mode caps at 6.
 
-### 2. Backend Setup
-```bash
-cd server
-npm install
-```
-Create `.env` file with:
-```
-MONGO_URI=your_mongodb_connection_string
-PORT=5000
-```
-Run backend:
-```bash
-npm start
-```
+## Run Locally
 
-### 3. Frontend Setup
+Requirements:
+
+- Node.js 18 or newer
+- npm
+
+From the project root:
+
 ```bash
 cd client
 npm install
 npm run dev
 ```
 
----
+Open the local URL shown by Vite in your terminal.
 
-## 🔌 API Endpoints
+## Production Build
 
-| Method | Endpoint    | Description         |
-|--------|-------------|---------------------|
-| POST   | /api/scores | Save player score   |
-| GET    | /api/scores | Get top 10 scores   |
+```bash
+cd client
+npm run build
+npm run preview
+```
 
----
+The production files are generated in `client/dist`.
 
-## ✨ Planned Features
-- Advanced enemy AI
-- Destructible walls
-- Player power-ups
-- Map themes and levels
-- Multiplayer support
-- Player authentication
-- Global cloud leaderboard
+## Project Structure
 
----
+```text
+tankGame/
+├── client/
+│   ├── public/
+│   │   └── tanker.svg
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── main.jsx
+│   ├── index.html
+│   └── package.json
+├── server/
+│   └── app.js
+└── README.md
+```
 
-## 🙌 Acknowledgements
-Inspired by the classic "Tank 1990" brick console game.
-
+The current game is a client-side React application. The `server` directory is
+not required to play the game.
