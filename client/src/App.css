@@ -196,12 +196,26 @@ footer {
   .stat strong { font-size: 18px; }
   .arena-wrap { aspect-ratio: 960 / 600; }
   .overlay {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
+    overflow: hidden;
   }
   .overlay-card {
-    margin: auto 0;
+    padding: 16px 20px;
+  }
+  .overlay-card h1 {
+    font-size: clamp(38px, 12vw, 54px);
+    line-height: .82;
+  }
+  .overlay-card p:not(.eyebrow) {
+    display: none;
+  }
+  .difficulty-label {
+    margin: 10px auto 6px !important;
+  }
+  .difficulty-select {
+    margin: 10px auto;
+  }
+  .overlay-card button {
+    padding: 10px 18px;
   }
   .touch-controls {
     display: flex; justify-content: space-between; align-items: end;
