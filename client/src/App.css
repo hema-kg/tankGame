@@ -194,14 +194,14 @@ footer {
   .stats-panel .eyebrow, .stats-panel .divider, .stats-panel .lives, .stats-panel .hint { display: none; }
   .stat { padding: 5px 8px; border: 0; }
   .stat strong { font-size: 18px; }
-  .arena-wrap { aspect-ratio: 960 / 680; }
-  canvas { object-fit: cover; }
+  .arena-wrap { aspect-ratio: 960 / 600; }
   .touch-controls {
-    position: absolute; inset: auto 12px 12px; z-index: 5;
     display: flex; justify-content: space-between; align-items: end;
+    margin-top: 10px; padding: 10px 12px;
+    background: rgba(7,25,27,.72); border: 1px solid var(--line);
   }
   .dpad { display: grid; grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(2, 42px); }
-  .dpad button, .fire-button {
+  .dpad button, .fire-button, .pause-button {
     background: rgba(7,25,27,.82); border: 1px solid rgba(88,230,221,.55);
     color: var(--cyan); touch-action: none;
   }
@@ -209,7 +209,32 @@ footer {
   .dpad button:nth-child(2) { grid-column: 1; grid-row: 2; }
   .dpad button:nth-child(3) { grid-column: 2; grid-row: 2; }
   .dpad button:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .mobile-actions { display: flex; align-items: end; gap: 10px; }
+  .pause-button { width: 42px; height: 42px; font-size: 16px; }
   .fire-button { width: 72px; height: 72px; border-radius: 50%; font-size: 10px; letter-spacing: 2px; }
   .overlay-card h1 { font-size: clamp(42px, 14vw, 72px); }
   footer { display: none; }
+}
+
+@media (pointer: coarse) {
+  .touch-controls {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex; justify-content: space-between; align-items: end;
+    margin-top: 10px; padding: 10px 12px;
+    background: rgba(7,25,27,.72); border: 1px solid var(--line);
+  }
+  .dpad { display: grid; grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(2, 42px); }
+  .dpad button, .fire-button, .pause-button {
+    background: rgba(7,25,27,.82); border: 1px solid rgba(88,230,221,.55);
+    color: var(--cyan); touch-action: none;
+  }
+  .dpad button:nth-child(1) { grid-column: 2; }
+  .dpad button:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .dpad button:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .dpad button:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .mobile-actions { display: flex; align-items: end; gap: 10px; }
+  .pause-button { width: 42px; height: 42px; font-size: 16px; }
+  .fire-button { width: 72px; height: 72px; border-radius: 50%; font-size: 10px; letter-spacing: 2px; }
+  .controls-panel { grid-column: 3; grid-row: 1; }
 }

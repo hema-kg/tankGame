@@ -310,6 +310,7 @@ function App() {
   const resetGame = useCallback(() => {
     const settings = DIFFICULTY_SETTINGS[difficulty]
     const enemyCount = settings.startingEnemies
+    keysRef.current = {}
     gameRef.current = {
       player: makePlayer(),
       enemies: Array.from({ length: enemyCount }, (_, index) => makeEnemy(index, 1, difficulty)),
@@ -376,7 +377,12 @@ function App() {
       keysRef.current[event.key] = true
       if (event.key === 'Escape' && gameRef.current) {
         setStatus((current) => {
-          if (current === 'playing' || current === 'paused') playSound('ui')
+          if (current === 'playing') {
+            keysRef.current = {}
+            playSound('ui')
+          } else if (current === 'paused') {
+            playSound('ui')
+          }
           return current === 'playing' ? 'paused' : current === 'paused' ? 'playing' : current
         })
       }
@@ -646,6 +652,22 @@ function App() {
     keysRef.current[key] = active
   }
 
+  const beginTouchControl = (event, key) => {
+    event.preventDefault()
+    event.currentTarget.setPointerCapture(event.pointerId)
+    pressControl(key, true)
+  }
+
+  const endTouchControl = (event, key) => {
+    event.preventDefault()
+    pressControl(key, false)
+  }
+
+  const pauseGame = () => {
+    keysRef.current = {}
+    setStatus('paused')
+  }
+
   return (
     <main className="game-shell">
       <header className="topbar">
@@ -725,16 +747,22 @@ function App() {
               </div>
             </div>
           )}
+        </div>
+
+        {status === 'playing' && (
           <div className="touch-controls">
             <div className="dpad">
-              <button type="button" aria-label="Move up" onPointerDown={() => pressControl('w', true)} onPointerUp={() => pressControl('w', false)}>▲</button>
-              <button type="button" aria-label="Move left" onPointerDown={() => pressControl('a', true)} onPointerUp={() => pressControl('a', false)}>◀</button>
-              <button type="button" aria-label="Move down" onPointerDown={() => pressControl('s', true)} onPointerUp={() => pressControl('s', false)}>▼</button>
-              <button type="button" aria-label="Move right" onPointerDown={() => pressControl('d', true)} onPointerUp={() => pressControl('d', false)}>▶</button>
+              <button type="button" aria-label="Move up" onPointerDown={(event) => beginTouchControl(event, 'w')} onPointerUp={(event) => endTouchControl(event, 'w')} onPointerCancel={(event) => endTouchControl(event, 'w')} onLostPointerCapture={(event) => endTouchControl(event, 'w')} onContextMenu={(event) => event.preventDefault()}>▲</button>
+              <button type="button" aria-label="Move left" onPointerDown={(event) => beginTouchControl(event, 'a')} onPointerUp={(event) => endTouchControl(event, 'a')} onPointerCancel={(event) => endTouchControl(event, 'a')} onLostPointerCapture={(event) => endTouchControl(event, 'a')} onContextMenu={(event) => event.preventDefault()}>◀</button>
+              <button type="button" aria-label="Move down" onPointerDown={(event) => beginTouchControl(event, 's')} onPointerUp={(event) => endTouchControl(event, 's')} onPointerCancel={(event) => endTouchControl(event, 's')} onLostPointerCapture={(event) => endTouchControl(event, 's')} onContextMenu={(event) => event.preventDefault()}>▼</button>
+              <button type="button" aria-label="Move right" onPointerDown={(event) => beginTouchControl(event, 'd')} onPointerUp={(event) => endTouchControl(event, 'd')} onPointerCancel={(event) => endTouchControl(event, 'd')} onLostPointerCapture={(event) => endTouchControl(event, 'd')} onContextMenu={(event) => event.preventDefault()}>▶</button>
             </div>
-            <button type="button" className="fire-button" aria-label="Fire" onPointerDown={() => pressControl(' ', true)} onPointerUp={() => pressControl(' ', false)}>FIRE</button>
+            <div className="mobile-actions">
+              <button type="button" className="pause-button" aria-label="Pause game" onClick={pauseGame}>Ⅱ</button>
+              <button type="button" className="fire-button" aria-label="Fire" onPointerDown={(event) => beginTouchControl(event, ' ')} onPointerUp={(event) => endTouchControl(event, ' ')} onPointerCancel={(event) => endTouchControl(event, ' ')} onLostPointerCapture={(event) => endTouchControl(event, ' ')} onContextMenu={(event) => event.preventDefault()}>FIRE</button>
+            </div>
           </div>
-        </div>
+        )}
 
         <aside className="panel controls-panel">
           <p className="eyebrow">CONTROLS</p>
