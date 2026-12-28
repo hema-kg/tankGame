@@ -195,6 +195,14 @@ footer {
   .stat { padding: 5px 8px; border: 0; }
   .stat strong { font-size: 18px; }
   .arena-wrap { aspect-ratio: 960 / 600; }
+  .overlay {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .overlay-card {
+    margin: auto 0;
+  }
   .touch-controls {
     display: flex; justify-content: space-between; align-items: end;
     margin-top: 10px; padding: 10px 12px;
