@@ -195,6 +195,9 @@ footer {
   .stat { padding: 5px 8px; border: 0; }
   .stat strong { font-size: 18px; }
   .arena-wrap { aspect-ratio: 960 / 600; }
+  .arena-wrap.compact-arena {
+    aspect-ratio: 960 / 760;
+  }
   .overlay {
     overflow: hidden;
   }
@@ -216,6 +219,21 @@ footer {
   }
   .overlay-card button {
     padding: 10px 18px;
+  }
+  .compact .overlay-card {
+    margin: 18px auto;
+    padding: 22px 20px;
+  }
+  .compact .overlay-card h2 {
+    font-size: 44px;
+    margin-bottom: 10px;
+  }
+  .compact .overlay-card p:not(.eyebrow) {
+    display: block;
+    margin: 10px auto;
+  }
+  .compact .overlay-card button {
+    padding: 11px 22px;
   }
   .touch-controls {
     display: flex; justify-content: space-between; align-items: end;

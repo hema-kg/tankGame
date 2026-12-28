@@ -712,7 +712,7 @@ function App() {
           <p className="hint">Clear every enemy unit to advance to the next wave.</p>
         </aside>
 
-        <div className="arena-wrap">
+        <div className={`arena-wrap ${status === 'gameover' || status === 'paused' ? 'compact-arena' : ''}`}>
           <canvas ref={canvasRef} width={WIDTH} height={HEIGHT} aria-label="Tank Frontier game arena" />
           {status === 'menu' && (
             <div className="overlay">
