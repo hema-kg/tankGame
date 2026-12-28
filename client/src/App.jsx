@@ -654,11 +654,23 @@ function App() {
 
   const beginTouchControl = (event, key) => {
     event.preventDefault()
-    event.currentTarget.setPointerCapture(event.pointerId)
     pressControl(key, true)
+    if (typeof event.currentTarget.setPointerCapture === 'function') {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }
   }
 
   const endTouchControl = (event, key) => {
+    event.preventDefault()
+    pressControl(key, false)
+  }
+
+  const beginNativeTouchControl = (event, key) => {
+    event.preventDefault()
+    pressControl(key, true)
+  }
+
+  const endNativeTouchControl = (event, key) => {
     event.preventDefault()
     pressControl(key, false)
   }
@@ -752,14 +764,14 @@ function App() {
         {status === 'playing' && (
           <div className="touch-controls">
             <div className="dpad">
-              <button type="button" aria-label="Move up" onPointerDown={(event) => beginTouchControl(event, 'w')} onPointerUp={(event) => endTouchControl(event, 'w')} onPointerCancel={(event) => endTouchControl(event, 'w')} onLostPointerCapture={(event) => endTouchControl(event, 'w')} onContextMenu={(event) => event.preventDefault()}>▲</button>
-              <button type="button" aria-label="Move left" onPointerDown={(event) => beginTouchControl(event, 'a')} onPointerUp={(event) => endTouchControl(event, 'a')} onPointerCancel={(event) => endTouchControl(event, 'a')} onLostPointerCapture={(event) => endTouchControl(event, 'a')} onContextMenu={(event) => event.preventDefault()}>◀</button>
-              <button type="button" aria-label="Move down" onPointerDown={(event) => beginTouchControl(event, 's')} onPointerUp={(event) => endTouchControl(event, 's')} onPointerCancel={(event) => endTouchControl(event, 's')} onLostPointerCapture={(event) => endTouchControl(event, 's')} onContextMenu={(event) => event.preventDefault()}>▼</button>
-              <button type="button" aria-label="Move right" onPointerDown={(event) => beginTouchControl(event, 'd')} onPointerUp={(event) => endTouchControl(event, 'd')} onPointerCancel={(event) => endTouchControl(event, 'd')} onLostPointerCapture={(event) => endTouchControl(event, 'd')} onContextMenu={(event) => event.preventDefault()}>▶</button>
+              <button type="button" aria-label="Move up" onPointerDown={(event) => beginTouchControl(event, 'w')} onPointerUp={(event) => endTouchControl(event, 'w')} onPointerCancel={(event) => endTouchControl(event, 'w')} onLostPointerCapture={(event) => endTouchControl(event, 'w')} onTouchStart={(event) => beginNativeTouchControl(event, 'w')} onTouchEnd={(event) => endNativeTouchControl(event, 'w')} onTouchCancel={(event) => endNativeTouchControl(event, 'w')} onContextMenu={(event) => event.preventDefault()}>▲</button>
+              <button type="button" aria-label="Move left" onPointerDown={(event) => beginTouchControl(event, 'a')} onPointerUp={(event) => endTouchControl(event, 'a')} onPointerCancel={(event) => endTouchControl(event, 'a')} onLostPointerCapture={(event) => endTouchControl(event, 'a')} onTouchStart={(event) => beginNativeTouchControl(event, 'a')} onTouchEnd={(event) => endNativeTouchControl(event, 'a')} onTouchCancel={(event) => endNativeTouchControl(event, 'a')} onContextMenu={(event) => event.preventDefault()}>◀</button>
+              <button type="button" aria-label="Move down" onPointerDown={(event) => beginTouchControl(event, 's')} onPointerUp={(event) => endTouchControl(event, 's')} onPointerCancel={(event) => endTouchControl(event, 's')} onLostPointerCapture={(event) => endTouchControl(event, 's')} onTouchStart={(event) => beginNativeTouchControl(event, 's')} onTouchEnd={(event) => endNativeTouchControl(event, 's')} onTouchCancel={(event) => endNativeTouchControl(event, 's')} onContextMenu={(event) => event.preventDefault()}>▼</button>
+              <button type="button" aria-label="Move right" onPointerDown={(event) => beginTouchControl(event, 'd')} onPointerUp={(event) => endTouchControl(event, 'd')} onPointerCancel={(event) => endTouchControl(event, 'd')} onLostPointerCapture={(event) => endTouchControl(event, 'd')} onTouchStart={(event) => beginNativeTouchControl(event, 'd')} onTouchEnd={(event) => endNativeTouchControl(event, 'd')} onTouchCancel={(event) => endNativeTouchControl(event, 'd')} onContextMenu={(event) => event.preventDefault()}>▶</button>
             </div>
             <div className="mobile-actions">
               <button type="button" className="pause-button" aria-label="Pause game" onClick={pauseGame}>Ⅱ</button>
-              <button type="button" className="fire-button" aria-label="Fire" onPointerDown={(event) => beginTouchControl(event, ' ')} onPointerUp={(event) => endTouchControl(event, ' ')} onPointerCancel={(event) => endTouchControl(event, ' ')} onLostPointerCapture={(event) => endTouchControl(event, ' ')} onContextMenu={(event) => event.preventDefault()}>FIRE</button>
+              <button type="button" className="fire-button" aria-label="Fire" onPointerDown={(event) => beginTouchControl(event, ' ')} onPointerUp={(event) => endTouchControl(event, ' ')} onPointerCancel={(event) => endTouchControl(event, ' ')} onLostPointerCapture={(event) => endTouchControl(event, ' ')} onTouchStart={(event) => beginNativeTouchControl(event, ' ')} onTouchEnd={(event) => endNativeTouchControl(event, ' ')} onTouchCancel={(event) => endNativeTouchControl(event, ' ')} onContextMenu={(event) => event.preventDefault()}>FIRE</button>
             </div>
           </div>
         )}
