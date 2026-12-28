@@ -768,8 +768,8 @@ function App() {
               <button type="button" aria-label="Move right" onPointerDown={(event) => beginTouchControl(event, 'd')} onPointerUp={(event) => endTouchControl(event, 'd')} onPointerCancel={(event) => endTouchControl(event, 'd')} onLostPointerCapture={(event) => endTouchControl(event, 'd')} onTouchStart={(event) => beginNativeTouchControl(event, 'd')} onTouchEnd={(event) => endNativeTouchControl(event, 'd')} onTouchCancel={(event) => endNativeTouchControl(event, 'd')} onContextMenu={(event) => event.preventDefault()}>▶</button>
             </div>
             <div className="mobile-actions">
-              <button type="button" className="pause-button" aria-label="Pause game" onClick={pauseGame}>Ⅱ</button>
               <button type="button" className="fire-button" aria-label="Fire" onPointerDown={(event) => beginTouchControl(event, ' ')} onPointerUp={(event) => endTouchControl(event, ' ')} onPointerCancel={(event) => endTouchControl(event, ' ')} onLostPointerCapture={(event) => endTouchControl(event, ' ')} onTouchStart={(event) => beginNativeTouchControl(event, ' ')} onTouchEnd={(event) => endNativeTouchControl(event, ' ')} onTouchCancel={(event) => endNativeTouchControl(event, ' ')} onContextMenu={(event) => event.preventDefault()}>FIRE</button>
+              <button type="button" className="pause-button" aria-label="Pause game" onClick={pauseGame}>Ⅱ</button>
             </div>
           </div>
         )}
