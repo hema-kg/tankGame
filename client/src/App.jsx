@@ -666,12 +666,10 @@ function App() {
   }
 
   const beginNativeTouchControl = (event, key) => {
-    event.preventDefault()
     pressControl(key, true)
   }
 
   const endNativeTouchControl = (event, key) => {
-    event.preventDefault()
     pressControl(key, false)
   }
 
