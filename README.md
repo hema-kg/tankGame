@@ -61,6 +61,17 @@ npm run preview
 
 The production files are generated in `client/dist`.
 
+## GitHub Pages
+
+The repository includes a GitHub Actions workflow that builds the client and
+deploys it to GitHub Pages on every push to `main`.
+
+After pushing the workflow, open the repository's **Settings → Pages** and
+choose **GitHub Actions** as the source if it is not already selected. The game
+will be available at:
+
+`https://hema-kg.github.io/tankGame/`
+
 ## Project Structure
 
 ```text
